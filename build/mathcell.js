@@ -2024,6 +2024,9 @@ function parametric( vector, xRange, yRange, options={} ) {
       if ( 'colormap' in options && options.colormap === 'complexArgument' )
         colors.push( colorFromArg( v[2] ) );
 
+      if ( 'colormap' in options && typeof options.colormap === 'function' )
+        colors.push( options.colormap( v[0], v[1] ) );
+
     }
   }
 
